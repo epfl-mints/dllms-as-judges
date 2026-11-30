@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Mirko Casu
+#
+# SPDX-License-Identifier: MIT
+
+threshold: 0.7
+edit_threshold: 0.5
+max_post_edit_steps: 16
+block_size: 32

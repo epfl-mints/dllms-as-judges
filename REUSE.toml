@@ -1,0 +1,64 @@
+# Licensing of the files that carry no SPDX header: data, results, documents,
+# images and JSON. Code files carry their own header. The licence texts are in
+# LICENSES/. See https://reuse.software/spec-3.3/.
+#
+# The code is by Mirko Casu. Documents, figures, data and results are by the
+# three authors of the paper.
+
+version = 1
+
+# Code and configuration in formats that take no header.
+[[annotations]]
+path = ".gitignore"
+SPDX-FileCopyrightText = "2026 Mirko Casu"
+SPDX-License-Identifier = "MIT"
+
+# Documents and figures written for this repository.
+[[annotations]]
+path = [
+    "README.md",
+    "CITATION.cff",
+    "configs/decoding/README.md",
+    "docs/prompts.md",
+    "docs/running_the_judges.md",
+    "docs/assets/figure-1.svg",
+    "docs/assets/paradigm-bias-dark.svg",
+    "docs/assets/paradigm-bias-light.svg",
+]
+SPDX-FileCopyrightText = "2026 Mirko Casu, Sebastiano Battiato, Andrea Cavallaro"
+SPDX-License-Identifier = "MIT"
+
+# Data and results. CALM items and model outputs also follow the terms of
+# their owners, listed in README.md and data/README.md.
+[[annotations]]
+path = ["data/**", "results/**"]
+SPDX-FileCopyrightText = "2026 Mirko Casu, Sebastiano Battiato, Andrea Cavallaro"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# The generation config of google/diffusiongemma-26B-A4B-it with t_max and
+# t_min set to 0.7 (configs/decoding/README.md).
+[[annotations]]
+path = "configs/decoding/diffusiongemma/generation_config.json"
+SPDX-FileCopyrightText = ["2026 Google DeepMind", "2026 Mirko Casu"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# Logos of the authors' institutions: they belong to their owners.
+[[annotations]]
+path = ["docs/assets/logo-unict-dark.png", "docs/assets/logo-unict-light.png"]
+SPDX-FileCopyrightText = "University of Catania"
+SPDX-License-Identifier = "LicenseRef-Institutional-Logos"
+
+[[annotations]]
+path = ["docs/assets/logo-iplab-dark.svg", "docs/assets/logo-iplab-light.svg"]
+SPDX-FileCopyrightText = "Image Processing Laboratory (IPLab), University of Catania"
+SPDX-License-Identifier = "LicenseRef-Institutional-Logos"
+
+[[annotations]]
+path = "docs/assets/logo-epfl.svg"
+SPDX-FileCopyrightText = "École Polytechnique Fédérale de Lausanne (EPFL)"
+SPDX-License-Identifier = "LicenseRef-Institutional-Logos"
+
+[[annotations]]
+path = ["docs/assets/logo-mints-dark.svg", "docs/assets/logo-mints-light.svg"]
+SPDX-FileCopyrightText = "Multimodal Intelligent Systems laboratory (MINTS), EPFL"
+SPDX-License-Identifier = "LicenseRef-Institutional-Logos"

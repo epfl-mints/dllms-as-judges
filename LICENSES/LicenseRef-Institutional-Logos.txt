@@ -1,0 +1,9 @@
+Institutional logos
+
+The logos in this repository belong to their owners: the University of
+Catania, its Image Processing Laboratory (IPLab), the École Polytechnique
+Fédérale de Lausanne (EPFL) and its Multimodal Intelligent Systems laboratory
+(MINTS). They appear here only to name the institutions of the authors.
+
+The licences of this repository do not cover these files. All rights stay
+with the owners, and any other use needs the permission of the owner.

@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: 2026 Mirko Casu
+#
+# SPDX-License-Identifier: MIT
+
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dllms-as-judges"
+version = "1.0.0"
+description = "Diffusion LLMs as judges: CALM biases, human agreement and a paradigm-bias regression."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Mirko Casu" },
+  { name = "Sebastiano Battiato" },
+  { name = "Andrea Cavallaro" },
+]
+keywords = ["llm-as-a-judge", "diffusion-language-models", "evaluation-bias", "paradigm-bias", "calm-benchmark"]
+dependencies = [
+  "hydra-core>=1.3,<1.4",
+  "hydra-zen>=0.16,<0.17",
+  "numpy",
+  "omegaconf>=2.3,<2.4",
+  "requests",
+]
+
+[project.urls]
+Homepage = "https://epfl-mints.github.io/dllms-as-judges/"
+Repository = "https://github.com/epfl-mints/dllms-as-judges"
+Paper = "https://arxiv.org/abs/2611.36705"
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8",
+  "pyyaml",
+  "ruff==0.15.13",
+]
+cloud = [
+  "anthropic",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["work"]
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "UP", "B", "SIM", "C4"]
+ignore = ["E501", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/dllm_judges/jsonl.py" = ["SIM115"]
+"src/dllm_judges/runner/judge.py" = ["SIM115"]
+"src/dllm_judges/runner/servers.py" = ["SIM115"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["dllm_judges", "accuracy_and_pairs", "common", "human_agreement", "pool_structure"]

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Run folders, model weights and judge environments (DLLM_JUDGES_WORK_DIR)
+work/
+
+# Local copy of the CALM benchmark (CALM_DATASET_DIR)
+data/benchmarks/
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/

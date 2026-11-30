@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Mirko Casu
+#
+# SPDX-License-Identifier: MIT
+
+defaults:
+  - _self_
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+
+response_pool_path: data/response_pool.jsonl
+tasks_path: work/human_study/tasks.jsonl
+
+prompts: 20
+cycle_order:
+  - claudehaiku45
+  - mercury2
+  - llada21flash
+  - gemma426b
+  - diffusiongemma
+  - nemotron3super120b
+
+hydra:
+  output_subdir: null
+  job:
+    chdir: false
+  run:
+    dir: .
