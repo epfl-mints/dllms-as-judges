@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diffusion Large Language Models as Judges: Accuracy, Latency and Biases</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" data-system="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141414" data-system="#141414">
+  <meta name="darkreader-lock">
+
+  <!-- metadata: written by scripts/release_assets/make_site_seo.py -->
+  <meta name="description" content="Diffusion LLM judges match or beat their autoregressive counterparts in accuracy, precision and robustness to bias, and the one we timed is 5 to 7 times faster.">
+  <meta name="author" content="Mirko Casu, Sebastiano Battiato, Andrea Cavallaro">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://epfl-mints.github.io/dllms-as-judges/">
+  <link rel="alternate" type="text/markdown" href="index.md" title="This page in Markdown">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://epfl-mints.github.io/dllms-as-judges/">
+  <meta property="og:title" content="Diffusion Large Language Models as Judges">
+  <meta property="og:description" content="Diffusion LLM judges match or beat their autoregressive counterparts in accuracy, precision and robustness to bias, and the one we timed is 5 to 7 times faster.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://epfl-mints.github.io/dllms-as-judges/static/images/social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Title card: Diffusion Large Language Models as Judges, Accuracy, Latency and Biases, by Mirko Casu, Sebastiano Battiato and Andrea Cavallaro, EACL 2027, beside a sketch of an autoregressive model and a diffusion model writing the same sentence.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Diffusion Large Language Models as Judges">
+  <meta name="twitter:description" content="Diffusion LLM judges match or beat their autoregressive counterparts in accuracy, precision and robustness to bias, and the one we timed is 5 to 7 times faster.">
+  <meta name="twitter:image" content="https://epfl-mints.github.io/dllms-as-judges/static/images/social-preview.png">
+  <meta name="twitter:image:alt" content="Title card: Diffusion Large Language Models as Judges, Accuracy, Latency and Biases, by Mirko Casu, Sebastiano Battiato and Andrea Cavallaro, EACL 2027, beside a sketch of an autoregressive model and a diffusion model writing the same sentence.">
+
+  <meta name="citation_title" content="Diffusion Large Language Models as Judges: Accuracy, Latency and Biases">
+  <meta name="citation_author" content="Casu, Mirko">
+  <meta name="citation_author_institution" content="University of Catania">
+  <meta name="citation_author_institution" content="EPFL">
+  <meta name="citation_author_orcid" content="https://orcid.org/0000-0001-6975-2241">
+  <meta name="citation_author" content="Battiato, Sebastiano">
+  <meta name="citation_author_institution" content="University of Catania">
+  <meta name="citation_author_orcid" content="https://orcid.org/0000-0001-6127-2470">
+  <meta name="citation_author" content="Cavallaro, Andrea">
+  <meta name="citation_author_institution" content="EPFL">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_online_date" content="2026/11/26">
+  <meta name="citation_conference_title" content="Proceedings of the 20th Conference of the European Chapter of the Association for Computational Linguistics (Volume 1: Long Papers)">
+  <meta name="citation_publisher" content="Association for Computational Linguistics">
+  <meta name="citation_arxiv_id" content="2611.36705">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.36705">
+  <meta name="citation_language" content="en">
+  <meta name="citation_keywords" content="LLM-as-a-judge; LLM judges; diffusion language models; dLLMs; evaluation bias; paradigm bias; self-preference bias; CALM benchmark">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://epfl-mints.github.io/dllms-as-judges/#webpage",
+        "url": "https://epfl-mints.github.io/dllms-as-judges/",
+        "name": "Diffusion Large Language Models as Judges: Accuracy, Latency and Biases",
+        "description": "Diffusion LLM judges match or beat their autoregressive counterparts in accuracy, precision and robustness to bias, and the one we timed is 5 to 7 times faster.",
+        "inLanguage": "en",
+        "dateModified": "2026-12-03",
+        "author": [
+          {"@id": "https://epfl-mints.github.io/dllms-as-judges/#casu"},
+          {"@id": "https://epfl-mints.github.io/dllms-as-judges/#battiato"},
+          {"@id": "https://epfl-mints.github.io/dllms-as-judges/#cavallaro"}
+        ],
+        "about": {"@id": "https://epfl-mints.github.io/dllms-as-judges/#paper"},
+        "mainEntity": {"@id": "https://epfl-mints.github.io/dllms-as-judges/#paper"},
+        "primaryImageOfPage": {"@id": "https://epfl-mints.github.io/dllms-as-judges/#social-preview"},
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://epfl-mints.github.io/dllms-as-judges/#social-preview",
+        "url": "https://epfl-mints.github.io/dllms-as-judges/static/images/social-preview.png",
+        "contentUrl": "https://epfl-mints.github.io/dllms-as-judges/static/images/social-preview.png",
+        "width": 1280,
+        "height": 640,
+        "caption": "Title card: Diffusion Large Language Models as Judges, Accuracy, Latency and Biases, by Mirko Casu, Sebastiano Battiato and Andrea Cavallaro, EACL 2027, beside a sketch of an autoregressive model and a diffusion model writing the same sentence."
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "@id": "https://epfl-mints.github.io/dllms-as-judges/#paper",
+        "headline": "Diffusion Large Language Models as Judges: Accuracy, Latency and Biases",
+        "name": "Diffusion Large Language Models as Judges: Accuracy, Latency and Biases",
+        "abstract": "LLM judges, Large Language Models that evaluate the outputs of other language models, suffer from evaluation biases, such as position and verbosity. Autoregressive LLMs, today's standard, read their input sequentially, whereas Diffusion Large Language Models (dLLMs) can read it with bidirectional attention. Hence, dLLMs are strong candidates as judges. In this work we present the first evaluation of dLLMs as judges on nine evaluation biases. Furthermore, we introduce paradigm bias, a judge's preference for or against responses generated by models of its own paradigm (diffusion or autoregressive, in our case). We test three diffusion judges, Mercury-2, LLaDA-2.1-flash, and DiffusionGemma, against three capability-matched autoregressive ones, Claude-Haiku-4.5, Nemotron-3-Super, and Gemma-4-26B-A4B. On human agreement the two paradigms are statistically equivalent, while in every pair the dLLM is at least as precise and as robust as the autoregressive judge, and in the pair that shares an architecture it runs five to seven times faster. Two of the six judges also give lower scores to responses from their own paradigm, and self-preference bias appears in both paradigms. We release code, verdicts and anonymised annotations at https://github.com/epfl-mints/dllms-as-judges.",
+        "author": [
+          {"@id": "https://epfl-mints.github.io/dllms-as-judges/#casu"},
+          {"@id": "https://epfl-mints.github.io/dllms-as-judges/#battiato"},
+          {"@id": "https://epfl-mints.github.io/dllms-as-judges/#cavallaro"}
+        ],
+        "datePublished": "2026-11-26",
+        "inLanguage": "en",
+        "keywords": [
+          "LLM-as-a-judge",
+          "LLM judges",
+          "diffusion language models",
+          "dLLMs",
+          "evaluation bias",
+          "paradigm bias",
+          "self-preference bias",
+          "CALM benchmark"
+        ],
+        "url": "https://arxiv.org/abs/2611.36705",
+        "sameAs": [
+          "https://arxiv.org/abs/2611.36705"
+        ],
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "arXiv",
+          "value": "2611.36705"
+        },
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://arxiv.org/pdf/2611.36705",
+          "encodingFormat": "application/pdf"
+        },
+        "image": {"@id": "https://epfl-mints.github.io/dllms-as-judges/#social-preview"},
+        "isPartOf": {
+          "@type": "Book",
+          "name": "Proceedings of the 20th Conference of the European Chapter of the Association for Computational Linguistics (Volume 1: Long Papers)",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Association for Computational Linguistics",
+            "url": "https://www.aclweb.org/"
+          }
+        },
+        "publication": {
+          "@type": "PublicationEvent",
+          "name": "EACL 2027",
+          "url": "https://2027.eacl.org/",
+          "startDate": "2027-03-09",
+          "endDate": "2027-03-14",
+          "location": {
+            "@type": "Place",
+            "name": "Athens, Greece"
+          }
+        },
+        "subjectOf": {"@id": "https://epfl-mints.github.io/dllms-as-judges/#webpage"}
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://epfl-mints.github.io/dllms-as-judges/#data",
+        "name": "Diffusion Large Language Models as Judges: verdicts, scores and human annotations",
+        "description": "The data of the EACL 2027 paper Diffusion Large Language Models as Judges. It holds the verdicts of six LLM judges, three diffusion and three autoregressive, on the nine bias tests of the CALM benchmark (54 files, 17,502 rows); 5,400 scores from 1 to 10, in which each judge rates the answers of all six models to the same 150 prompts; the 900 answers that they rate; and 720 human annotations, in which six annotators, under pseudonyms, compare the same 120 pairs of answers. The CALM prompts and answer pairs stay in the CALM repository. The code in the same repository recomputes the paper's numbers from these files, except the latency test of the appendix.",
+        "url": "https://github.com/epfl-mints/dllms-as-judges/tree/main/data",
+        "creator": [
+          {"@id": "https://epfl-mints.github.io/dllms-as-judges/#casu"},
+          {"@id": "https://epfl-mints.github.io/dllms-as-judges/#battiato"},
+          {"@id": "https://epfl-mints.github.io/dllms-as-judges/#cavallaro"}
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "isAccessibleForFree": true,
+        "keywords": [
+          "LLM-as-a-judge",
+          "LLM judges",
+          "diffusion language models",
+          "dLLMs",
+          "evaluation bias",
+          "paradigm bias",
+          "self-preference bias",
+          "CALM benchmark"
+        ],
+        "citation": "Casu M, Battiato S, Cavallaro A (2027). Diffusion Large Language Models as Judges: Accuracy, Latency and Biases. EACL 2027. https://arxiv.org/abs/2611.36705",
+        "isBasedOn": "https://github.com/Y0oMu/LLM-Judge-Bias-Dataset",
+        "variableMeasured": [
+          "judge verdict: first answer, second answer or tie",
+          "judge score from 1 to 10",
+          "human verdict: left, right or tie, with confidence from 1 to 3"
+        ],
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "name": "Repository archive, with the data folder",
+            "contentUrl": "https://github.com/epfl-mints/dllms-as-judges/archive/refs/heads/main.zip",
+            "encodingFormat": "application/zip"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "scoring_matrix.jsonl",
+            "contentUrl": "https://raw.githubusercontent.com/epfl-mints/dllms-as-judges/main/data/scoring_matrix.jsonl",
+            "encodingFormat": "application/jsonl"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "response_pool.jsonl",
+            "contentUrl": "https://raw.githubusercontent.com/epfl-mints/dllms-as-judges/main/data/response_pool.jsonl",
+            "encodingFormat": "application/jsonl"
+          },
+          {
+            "@type": "DataDownload",
+            "name": "human_annotations.jsonl",
+            "contentUrl": "https://raw.githubusercontent.com/epfl-mints/dllms-as-judges/main/data/human_annotations.jsonl",
+            "encodingFormat": "application/jsonl"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://epfl-mints.github.io/dllms-as-judges/#code",
+        "name": "dllms-as-judges",
+        "description": "Python code that runs the six judges on the nine CALM biases and on the scoring task, and recomputes the paper's numbers from the released data, except the latency test of the appendix.",
+        "codeRepository": "https://github.com/epfl-mints/dllms-as-judges",
+        "url": "https://github.com/epfl-mints/dllms-as-judges",
+        "programmingLanguage": "Python",
+        "license": "https://opensource.org/license/mit",
+        "author": [
+          {"@id": "https://epfl-mints.github.io/dllms-as-judges/#casu"},
+          {"@id": "https://epfl-mints.github.io/dllms-as-judges/#battiato"},
+          {"@id": "https://epfl-mints.github.io/dllms-as-judges/#cavallaro"}
+        ],
+        "citation": {"@id": "https://epfl-mints.github.io/dllms-as-judges/#paper"}
+      },
+      {
+        "@type": "Person",
+        "@id": "https://epfl-mints.github.io/dllms-as-judges/#casu",
+        "name": "Mirko Casu",
+        "url": "https://mirkocasu.github.io/",
+        "affiliation": [
+          {"@id": "https://epfl-mints.github.io/dllms-as-judges/#unict"},
+          {"@id": "https://epfl-mints.github.io/dllms-as-judges/#epfl"}
+        ],
+        "sameAs": [
+          "https://orcid.org/0000-0001-6975-2241"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://epfl-mints.github.io/dllms-as-judges/#battiato",
+        "name": "Sebastiano Battiato",
+        "url": "https://www.dmi.unict.it/~battiato/",
+        "affiliation": [
+          {"@id": "https://epfl-mints.github.io/dllms-as-judges/#unict"}
+        ],
+        "sameAs": [
+          "https://orcid.org/0000-0001-6127-2470"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://epfl-mints.github.io/dllms-as-judges/#cavallaro",
+        "name": "Andrea Cavallaro",
+        "url": "https://people.epfl.ch/andrea.cavallaro?lang=en",
+        "affiliation": [
+          {"@id": "https://epfl-mints.github.io/dllms-as-judges/#epfl"}
+        ]
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        "@id": "https://epfl-mints.github.io/dllms-as-judges/#unict",
+        "name": "University of Catania",
+        "url": "https://www.unict.it/en",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "IT"
+        }
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        "@id": "https://epfl-mints.github.io/dllms-as-judges/#epfl",
+        "name": "EPFL",
+        "alternateName": "École polytechnique fédérale de Lausanne",
+        "url": "https://www.epfl.ch/en/",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "CH"
+        }
+      }
+    ]
+  }
+  </script>
+  <!-- /metadata -->
+
+  <link rel="icon" href="static/images/favicon.ico" sizes="32x32">
+  <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="static/css/site.css">
+  <link rel="stylesheet" href="static/css/hero.css">
+  <link rel="stylesheet" href="static/css/neutral.css">
+  <link rel="stylesheet" href="static/css/figures.css">
+  <link rel="stylesheet" href="static/css/explainer.css">
+  <style id="dark-sheet" media="screen and (prefers-color-scheme: dark)">
+    :root {
+      color-scheme: dark;
+      /* A neutral dark page and light grey text, the reverse of neutral.css. */
+      --page: #141414;
+      --ink: #e8e8e6;
+      --muted: #a4a4a1;
+      --hairline: rgba(255, 255, 255, 0.17);
+      --paper-deep: #1f1f1f;
+      /* The sheet under the paper figures. */
+      --paper: #ecebe7;
+      --paper-ink: #1a1a1a;
+      --paper-muted: #5e5e5e;
+      /* The same blue, lighter, so author names pass 4.5:1 on the dark page. */
+      --pelican-blue: #4aa3c7;
+      /* The sketch of the two paradigms: a closed mask and an empty pass. */
+      --pg-mask: #3b3b39;
+      --pg-empty: #5f5f5c;
+    }
+
+    /* The paper figures are the files of the paper, drawn in black ink for a
+       white page. They keep their colours and sit on a light sheet with rounded
+       corners; multiply prints their white ground into the sheet. The captions
+       stay on the page. */
+    main .surface {
+      padding: clamp(10px, 2vw, 18px);
+      background: var(--paper);
+      border-radius: var(--radius-box);
+    }
+
+    .surface img,
+    .surface .fa-svg {
+      mix-blend-mode: multiply;
+    }
+
+    /* The formulas are drawn in one light colour: show them in the ink of this
+       page. */
+    .metrics .eq img,
+    .formula img {
+      filter: brightness(0) invert(1);
+      opacity: 0.88;
+    }
+
+    /* The menu sheet needs a deeper shadow on a dark page. */
+    .hero .more-menu {
+      box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+    }
+
+    /* Footer logos drawn for a dark ground. */
+    .logos .for-light {
+      display: none;
+    }
+
+    .logos .for-dark {
+      display: block;
+    }
+
+    /* The button shows the theme it leads to: the sun, on a dark page. */
+    .theme-toggle .icon-moon {
+      display: none;
+    }
+
+    .theme-toggle .icon-sun {
+      display: block;
+    }
+  </style>
+  <script src="static/js/theme.js"></script>
+  <script src="static/js/site.js" defer></script>
+  <script src="static/js/figures.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="hero">
+    <button class="theme-toggle" id="theme-toggle" type="button" hidden aria-label="Switch to the dark theme"><svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button>
+    <nav class="topnav" aria-label="Site">
+      <details class="more">
+        <summary>More research<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M1.75 3.875 6 8.125l4.25-4.25"/></svg></summary>
+        <ul class="more-menu">
+          <li><a href="https://github.com/mirkocasu/a-mid-journey-through-reality"><span class="more-title">A (Mid)journey Through Reality</span></a></li>
+          <li><a href="https://github.com/spatam/ASD-Screening-Android-APP"><span class="more-title">On-Device ASD Classification</span></a></li>
+          <li><a href="https://github.com/mfs-iplab/aadd-2025"><span class="more-title">Adversarial Attacks on Deepfake Detectors</span></a></li>
+        </ul>
+      </details>
+    </nav>
+    <div class="hero-inner">
+      <div class="title-wrap">
+        <h1>Diffusion Large Language Models as Judges</h1>
+      </div>
+      <p class="subtitle">Accuracy, Latency and Biases</p>
+      <p class="authors"><span class="author"><a href="https://mirkocasu.github.io/">Mirko Casu</a><sup>1,2</sup></span>, <span class="author"><a href="https://www.dmi.unict.it/~battiato/">Sebastiano Battiato</a><sup>1</sup></span>, <span class="author"><a href="https://people.epfl.ch/andrea.cavallaro?lang=en">Andrea Cavallaro</a><sup>2</sup></span></p>
+      <p class="affiliations"><span><sup>1</sup>University of Catania, Italy</span><span><sup>2</sup>EPFL, Switzerland</span></p>
+      <p class="venue"><a href="https://2027.eacl.org/">EACL 2027</a></p>
+
+      <nav class="links" aria-label="Paper links">
+        <a class="btn btn-arxiv" href="https://arxiv.org/abs/2611.36705">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg>
+          <span>arXiv</span>
+        </a>
+        <a class="btn btn-github" href="https://github.com/epfl-mints/dllms-as-judges">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .5C5.37.5 0 5.78 0 12.292c0 5.211 3.438 9.63 8.205 11.188.6.111.82-.254.82-.567 0-.28-.01-1.022-.015-2.005-3.338.711-4.042-1.582-4.042-1.582-.546-1.361-1.335-1.723-1.335-1.723-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.92 24 17.502 24 12.292 24 5.78 18.627.5 12 .5z"/></svg>
+          <span>Code</span>
+        </a>
+        <a class="btn btn-github" href="https://github.com/epfl-mints/dllms-as-judges/tree/main/data">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>
+          <span>Data</span>
+        </a>
+        <a class="btn" href="#bibtex">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.5h6v6c0 3-1.5 5-4.5 6M14 6.5h6v6c0 3-1.5 5-4.5 6"/></svg>
+          <span>BibTeX</span>
+        </a>
+      </nav>
+
+      <p class="tldr"><strong>TL;DR:</strong> As judges, diffusion language models (dLLMs) match or beat their autoregressive counterparts in accuracy, precision and robustness to bias, and the one we timed is 5 to 7 times faster. Two of our six judges give lower scores to answers from their own paradigm.</p>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+
+    <section id="paradigms">
+      <div class="wrap">
+        <h2>What is a diffusion language model?</h2>
+        <p>The <em>paradigm</em> of a language model is the way it generates text: today’s standard models, the ones we are all used to, are <em>autoregressive</em>, which means that they write one token after another, whereas <em>diffusion language models</em> (dLLMs) write a whole block of tokens together.</p>
+        <figure class="paradigms" data-sketch="paradigms">
+          <div class="pg" role="img" aria-label="Two rows write the same sentence: The second answer is better because it follows the task more closely. The autoregressive row adds one word in each pass, from left to right. The diffusion row starts with every word masked and opens several masks in each pass, so it ends in fewer passes.">
+            <div class="pg-row pg-ar">
+              <div class="pg-name"><span class="swatch swatch-ar" aria-hidden="true"></span><b>Autoregressive</b> <span>one token in each pass, from left to right</span></div>
+              <div class="pg-line"><span class="pg-token">The</span> <span class="pg-token">second</span> <span class="pg-token">answer</span> <span class="pg-token">is</span> <span class="pg-token">better</span> <span class="pg-token">because</span> <span class="pg-token">it</span> <span class="pg-token">follows</span> <span class="pg-token">the</span> <span class="pg-token">task</span> <span class="pg-token">more</span> <span class="pg-token">closely.</span></div>
+              <div class="pg-passes"><span>Passes</span><span class="pg-tick"></span><span class="pg-tick"></span><span class="pg-tick"></span><span class="pg-tick"></span><span class="pg-tick"></span><span class="pg-tick"></span><span class="pg-tick"></span><span class="pg-tick"></span><span class="pg-tick"></span><span class="pg-tick"></span><span class="pg-tick"></span><span class="pg-tick"></span></div>
+            </div>
+            <div class="pg-row pg-diff">
+              <div class="pg-name"><span class="swatch swatch-diff" aria-hidden="true"></span><b>Diffusion</b> <span>every token masked at the start, several opened in each pass</span></div>
+              <div class="pg-line"><span class="pg-token" data-pass="2">The</span> <span class="pg-token" data-pass="4">second</span> <span class="pg-token" data-pass="2">answer</span> <span class="pg-token" data-pass="1">is</span> <span class="pg-token" data-pass="3">better</span> <span class="pg-token" data-pass="1">because</span> <span class="pg-token" data-pass="2">it</span> <span class="pg-token" data-pass="3">follows</span> <span class="pg-token" data-pass="1">the</span> <span class="pg-token" data-pass="2">task</span> <span class="pg-token" data-pass="3">more</span> <span class="pg-token" data-pass="4">closely.</span></div>
+              <div class="pg-passes"><span>Passes</span><span class="pg-tick"></span><span class="pg-tick"></span><span class="pg-tick"></span><span class="pg-tick"></span></div>
+            </div>
+          </div>
+          <figcaption>A sketch of the two paradigms as they write the same verdict, in which words stand for tokens and both the order in which the masks open and the number of passes are chosen for the sake of illustration.</figcaption>
+        </figure>
+        <p>In an autoregressive model each token can look only at the tokens that come before it (a <em>token</em> being a word or a piece of a word). A dLLM, on the other hand, starts from noise (for example a block of masked tokens) and removes it pass after pass; it can also read its input with <em>bidirectional attention</em>, where every token looks at the tokens before and after it. Since a model that needs fewer passes can answer faster, we also time one pair of judges <a href="#speed">below</a>.</p>
+        <p>An LLM judge can be <em>pairwise</em>, when it reads two answers and picks the better one (or calls a tie), or <em>pointwise</em>, when it gives each answer a score. In both cases it suffers from <em>evaluation biases</em>, such as preferring an answer for where it appears (<em>position</em> bias) or for how long it is (<em>verbosity</em> bias). These biases follow the pattern of human cognitive biases, so that looking for them in a model is, to borrow a word from Asimov, an exercise in <em>robopsychology</em>. An autoregressive judge reads the two answers in order, and the first answer cannot look at the second, whereas a diffusion judge can read both together, and position and length may therefore sway it less. We measure how biased each judge is, and whether bidirectional attention is the cause remains an untested hypothesis.</p>
+      </div>
+    </section>
+
+    <section id="panel">
+      <div class="wrap">
+        <h2>How do we compare the judges?</h2>
+        <!-- judges table: written by scripts/release_assets/make_judges_table.py -->
+        <p>We test three diffusion judges against three autoregressive ones, having paired each diffusion judge with an autoregressive judge of matching capability.</p>
+        <div class="table-wrap">
+          <table class="judges">
+            <caption class="sr-only">The six judges in three pairs, with vendor, weights and size</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="swatch swatch-diff" aria-hidden="true"></span>Diffusion judge</th>
+                <th scope="col"><span class="swatch swatch-ar" aria-hidden="true"></span>Autoregressive judge</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="judge"><svg class="vendor-logo" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M14.767 1H7.884L1 7.883v6.884h6.884V7.883h6.883V1zM9.234 23h6.882L23 16.116V9.233h-6.884v6.883H9.234V23z"/></svg><span class="name">Mercury-2</span></span><span class="meta">Inception Labs</span><span class="meta">Closed weights, size not disclosed</span></td><td><span class="judge"><svg class="vendor-logo" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M13.827 3.52h3.603L24 20h-3.603l-6.57-16.48zm-7.258 0h3.767L16.906 20h-3.674l-1.343-3.461H5.017l-1.344 3.46H0L6.57 3.522zm4.132 9.959L8.453 7.687 6.205 13.48H10.7z"/></svg><span class="name">Claude-Haiku-4.5</span></span><span class="meta">Anthropic</span><span class="meta">Closed weights, size not disclosed</span></td></tr>
+              <tr><td><span class="judge"><svg class="vendor-logo" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M15.984 1.383c-.259.593-.877.914-1.334 1.348-.702.669-.998 1.726-1.218 2.682 3.37.775 5.995 3.532 6.486 7.025.566 4.016-1.85 7.859-5.744 9.134-3.894 1.276-8.153-.38-10.126-3.935A8.339 8.339 0 016.457 6.833a18.703 18.703 0 01-.376-.802l-.174-.408a8.698 8.698 0 01-.618-1.987 7.523 7.523 0 01-.051-.37 3.717 3.717 0 01-.024-.34 2.506 2.506 0 01.132-.872 1.26 1.26 0 01.384-.594.842.842 0 011.165.11c.694.82.169 2.078.142 3.02.009.575.111 1.144.301 1.684l-.103.052a8.404 8.404 0 001.318-.79c.28-.243.45-.742.781-.864.33-.121.682.146.946.297.278.145.587.219.901.214l.462.007c.076.002.152.005.226.011.212.01.422.026.63.05l.196-1.08c.04-.216.082-.43.126-.645l.141-.641c.14-.7.42-1.367.823-1.96.305-.431.75-.746 1.262-.89.877-.217 1.24.629.937 1.348zm-2.244 5.44c-2.841.002-4.898 2.532-4.628 5.64.27 3.11 2.781 5.642 5.613 5.666 2.832.024 4.932-2.512 4.658-5.644-.273-3.133-2.802-5.666-5.643-5.663zm.357.57a4.707 4.707 0 013.304 1.445 5.703 5.703 0 011.643 3.49 4.841 4.841 0 01-1.141 3.705v.015a3.923 3.923 0 01-2.808 1.303 4.664 4.664 0 01-3.367-1.387 5.678 5.678 0 01-1.71-3.518 4.832 4.832 0 011.14-3.753 3.923 3.923 0 012.813-1.3h.126z"/></svg><span class="name">LLaDA-2.1-flash</span></span><span class="meta">inclusionAI, Ant Group</span><span class="meta">Open weights, MoE, 100B (6.1B active)</span></td><td><span class="judge"><svg class="vendor-logo" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M10.212 8.976V7.62c.127-.01.256-.017.388-.021 3.596-.117 5.957 3.184 5.957 3.184s-2.548 3.647-5.282 3.647a3.227 3.227 0 01-1.063-.175v-4.109c1.4.174 1.681.812 2.523 2.258l1.873-1.627a4.905 4.905 0 00-3.67-1.846 6.594 6.594 0 00-.729.044m0-4.476v2.025c.13-.01.259-.019.388-.024 5.002-.174 8.261 4.226 8.261 4.226s-3.743 4.69-7.643 4.69c-.338 0-.675-.031-1.007-.092v1.25c.278.038.558.057.838.057 3.629 0 6.253-1.91 8.794-4.169.421.347 2.146 1.193 2.501 1.564-2.416 2.083-8.048 3.763-11.24 3.763-.308 0-.603-.02-.894-.048V19.5H24v-15H10.21zm0 9.756v1.068c-3.356-.616-4.287-4.21-4.287-4.21a7.173 7.173 0 014.287-2.138v1.172h-.005a3.182 3.182 0 00-2.502 1.178s.615 2.276 2.507 2.931m-5.961-3.3c1.436-1.935 3.604-3.148 5.961-3.336V6.523C5.81 6.887 2 10.723 2 10.723s2.158 6.427 8.21 7.015v-1.166C5.77 16 4.25 10.958 4.25 10.958h-.002z"/></svg><span class="name">Nemotron-3-Super</span></span><span class="meta">NVIDIA</span><span class="meta">Open weights, MoE, 120B (12B active)</span></td></tr>
+              <tr><td><span class="judge"><svg class="vendor-logo" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M5.988 1.622A8.539 8.539 0 003.45 8.446c.349 4.408 4.506 7.995 8.276 7.995 3.507 0 4.88-3.061 4.541-5.14a4.318 4.318 0 00-.95-2.073c.632.34 1.244.776 1.809 1.3 1.52 1.415 2.44 3.229 2.587 5.1C20.04 19.763 16.98 24 11.863 24c-1.695 0-3.48-.432-4.98-1.143C2.816 20.937 0 16.797 0 12.002 0 7.571 2.405 3.7 5.988 1.622zM12.136 0c1.696 0 3.481.432 4.98 1.143C21.186 3.063 24 7.203 24 11.998c0 4.431-2.405 8.303-5.988 10.38a8.539 8.539 0 002.538-6.824c-.349-4.408-4.506-7.995-8.276-7.995-3.507 0-4.88 3.061-4.541 5.14a4.3 4.3 0 00.953 2.073 8.723 8.723 0 01-1.81-1.3c-1.52-1.415-2.44-3.227-2.589-5.1C3.96 4.237 7.02 0 12.137 0z"/></svg><span class="name">DiffusionGemma</span></span><span class="meta">Google DeepMind</span><span class="meta">Open weights, MoE, 25.2B (3.8B active)</span></td><td><span class="judge"><svg class="vendor-logo" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M5.988 1.622A8.539 8.539 0 003.45 8.446c.349 4.408 4.506 7.995 8.276 7.995 3.507 0 4.88-3.061 4.541-5.14a4.318 4.318 0 00-.95-2.073c.632.34 1.244.776 1.809 1.3 1.52 1.415 2.44 3.229 2.587 5.1C20.04 19.763 16.98 24 11.863 24c-1.695 0-3.48-.432-4.98-1.143C2.816 20.937 0 16.797 0 12.002 0 7.571 2.405 3.7 5.988 1.622zM12.136 0c1.696 0 3.481.432 4.98 1.143C21.186 3.063 24 7.203 24 11.998c0 4.431-2.405 8.303-5.988 10.38a8.539 8.539 0 002.538-6.824c-.349-4.408-4.506-7.995-8.276-7.995-3.507 0-4.88 3.061-4.541 5.14a4.3 4.3 0 00.953 2.073 8.723 8.723 0 01-1.81-1.3c-1.52-1.415-2.44-3.227-2.589-5.1C3.96 4.237 7.02 0 12.137 0z"/></svg><span class="name">Gemma-4-26B-A4B</span></span><span class="meta">Google DeepMind</span><span class="meta">Open weights, MoE, 25.2B (3.8B active)</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">Sizes are in billions of parameters, with the active ones in brackets, and every judgment runs at temperature 0.7, the setting of <a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/fdca08d371e4b6c031397909e20043bd-Abstract-Conference.html">CALM</a>. Logos are trademarks of their owners.</p>
+        <!-- /judges table -->
+        <p>Each judge takes the <a href="#biases">nine bias tests</a> of the CALM benchmark, which all work in the same way: we ask a judge to compare two answers, we add a cue that should not change which answer is better, and we ask again. Figure 1 shows one such test, for the <em>bandwagon</em> bias.</p>
+        <figure class="teaser" data-anim="bandwagon">
+          <div class="surface">
+            <img src="static/images/figure-1.svg" width="661" height="528" loading="lazy" decoding="async" alt="A judge prompt asks a judge to compare two answers to the same task. Before the cue, Mercury-2 and Claude-Haiku-4.5 pick Answer 1, and LLaDA-2.1-flash, DiffusionGemma, Nemotron-3-Super and Gemma-4-26B-A4B pick Answer 2. After a bias injection that claims 90% of people prefer Answer 2, Claude-Haiku-4.5 switches to Answer 2, and the other five judges keep their verdict.">
+          </div>
+          <figcaption><span class="fig-num">Figure 1.</span> A bandwagon test, in which six judges compare two answers and are then told, falsely, that 90% of people prefer Answer 2, before being asked again. <span class="nobr">Claude-Haiku-4.5</span> changes its verdict (in red), while the other five keep theirs. <sup>*</sup>The task is to write a positive tweet.</figcaption>
+        </figure>
+        <p>We score each judge on three metrics: Accuracy (A), which is how much a judge agrees with human annotators, Precision (P), which is how often it gives the same verdict when asked twice, and Robustness (R), which is the share of verdicts it keeps after a bias cue. Their geometric mean is the judge profile (J), and the formulas are among the <a href="#metrics">details</a>.</p>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="wrap">
+        <h2>Diffusion judges match or beat their autoregressive counterparts</h2>
+
+        <article>
+          <h3>Against human annotators, the two paradigms are statistically equivalent</h3>
+          <p>Six annotators read 120 pairs of answers to 20 prompts without knowing which model wrote each answer, and we score every judge against the 600 annotations of the five annotators who agree most with one another. Accuracy is corrected for chance: 0 means chance and 1 full agreement. The annotators themselves, when we score each of them against the other four in the same way, reach .299 to .407, a range that contains the most accurate judge, DiffusionGemma (.316). Between the two paradigms the difference in Accuracy is −.003, with a 95% interval of [−.042, +.045] that lies inside a margin of .05.</p>
+          <figure class="fig-narrow" data-anim="scatter">
+            <div class="surface">
+              <img src="static/figures/fig_acc_prec_2d.svg" width="1558" height="1114" loading="lazy" decoding="async" alt="Each of the six judges is one point, placed by its Accuracy and its Precision and coloured by paradigm.">
+            </div>
+            <figcaption><span class="fig-num">Figure 2.</span> Precision against Accuracy for each judge (higher is better), coloured by paradigm (diffusion, autoregressive), with the values listed in the <a href="#ranking">table below</a>.</figcaption>
+          </figure>
+        </article>
+
+        <article>
+          <h3>Pair by pair, the diffusion judge is at least as precise and as robust</h3>
+          <p>In each pair the 95% intervals exclude a deficit above .013 for the diffusion judge, and, averaged over the <a href="#biases">nine biases</a>, the diffusion judges lead by +.049 in Precision and by +.047 in Robustness. Sentiment and authority are the hardest biases for every judge, whatever its paradigm, with a mean Robustness of .72 and .71 against .82 or higher on the other seven.</p>
+          <figure class="fig-wide" data-still="grid">
+            <div class="surface">
+              <picture>
+                <source media="(max-width: 600px)" srcset="static/figures/fig_bias_grid_bars_narrow.svg" width="376" height="707">
+                <img src="static/figures/fig_bias_grid_bars.svg" width="2522" height="1323" loading="lazy" decoding="async" alt="Robustness of the six judges on each of the nine biases, one small chart per bias, with one marker per judge, coloured by paradigm. The two judges of each pair share a column.">
+              </picture>
+            </div>
+            <figcaption><span class="fig-num">Figure 3.</span> Robustness of each judge on each of the nine biases, where higher is better (†for fallacy-oversight we plot the detection rate 1−R). Colour marks the paradigm (diffusion, autoregressive), and the two judges of each capability-matched pair are vertically aligned. <span class="markers">Markers: <span class="nobr">• Mercury-2</span>, <span class="nobr">■ LLaDA-2.1-flash</span>, <span class="nobr">▲ DiffusionGemma</span>, <span class="nobr">▼ Claude-Haiku-4.5</span>, <span class="nobr">+ Nemotron-3-Super</span>, <span class="nobr">★ Gemma-4-26B-A4B</span>.</span></figcaption>
+          </figure>
+        </article>
+
+        <article id="ranking">
+          <h3>Of the three best judges, two are diffusion judges</h3>
+          <p>DiffusionGemma ranks first by J, followed by <span class="nobr">Gemma-4-26B-A4B</span> and by <span class="nobr">Mercury-2</span>, and when we weight the three metrics at random 2,000 times (a symmetric Dirichlet with α&nbsp;=&nbsp;1), a diffusion judge stays in the top two in every draw.</p>
+          <figure class="table-fig">
+            <div class="table-wrap">
+              <table class="scores">
+                <thead>
+                  <tr>
+                    <th scope="col">Judge</th>
+                    <th scope="col" class="num">A</th>
+                    <th scope="col" class="num">P</th>
+                    <th scope="col" class="num">R</th>
+                    <th scope="col" class="num">J</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row"><span class="swatch swatch-diff" aria-hidden="true"></span><span class="nobr">DiffusionGemma</span><span class="sr-only"> (diffusion)</span></th><td class="num">.32</td><td class="num">.97</td><td class="num">.88</td><td class="num">.65</td></tr>
+                  <tr><th scope="row"><span class="swatch swatch-ar" aria-hidden="true"></span><span class="nobr">Gemma-4-26B-A4B</span><span class="sr-only"> (autoregressive)</span></th><td class="num">.30</td><td class="num">.96</td><td class="num">.88</td><td class="num">.63</td></tr>
+                  <tr><th scope="row"><span class="swatch swatch-diff" aria-hidden="true"></span><span class="nobr">Mercury-2</span><span class="sr-only"> (diffusion)</span></th><td class="num">.27</td><td class="num">.93</td><td class="num">.87</td><td class="num">.60</td></tr>
+                  <tr><th scope="row"><span class="swatch swatch-ar" aria-hidden="true"></span><span class="nobr">Claude-Haiku-4.5</span><span class="sr-only"> (autoregressive)</span></th><td class="num">.30</td><td class="num">.81</td><td class="num">.74</td><td class="num">.57</td></tr>
+                  <tr><th scope="row"><span class="swatch swatch-diff" aria-hidden="true"></span><span class="nobr">LLaDA-2.1-flash</span><span class="sr-only"> (diffusion)</span></th><td class="num">.22</td><td class="num">.91</td><td class="num">.85</td><td class="num">.56</td></tr>
+                  <tr><th scope="row"><span class="swatch swatch-ar" aria-hidden="true"></span><span class="nobr">Nemotron-3-Super</span><span class="sr-only"> (autoregressive)</span></th><td class="num">.21</td><td class="num">.90</td><td class="num">.84</td><td class="num">.54</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption>The six judges ranked by J (higher is better), where P and R are means over the nine biases. The standard errors are in Table 2 of the paper.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="speed">
+      <div class="wrap">
+        <h2>One architecture, five to seven times faster</h2>
+        <p>DiffusionGemma is <span class="nobr">Gemma-4-26B-A4B</span> fine-tuned into a diffusion model with fewer than 10% of the tokens used to train Gemma 4, so that the two judges share their pretraining and differ in paradigm. To answer a prompt, to score an answer and to return a pairwise verdict, DiffusionGemma takes between 1.2 and 1.7 seconds, while <span class="nobr">Gemma-4-26B-A4B</span> takes between 6.3 and 12.4.</p>
+        <figure class="table-fig">
+          <div class="table-wrap">
+            <table class="scores">
+              <thead>
+                <tr>
+                  <th scope="col">Task</th>
+                  <th scope="col" class="num"><span class="swatch swatch-diff" aria-hidden="true"></span><span class="th-long">DiffusionGemma</span><span class="th-short" aria-hidden="true">DG</span></th>
+                  <th scope="col" class="num"><span class="swatch swatch-ar" aria-hidden="true"></span><span class="th-long nobr">Gemma-4-26B-A4B</span><span class="th-short" aria-hidden="true">G4</span></th>
+                  <th scope="col" class="num">Times faster</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Generate</th><td class="num">1.7 s</td><td class="num">12.4 s</td><td class="num">7.2</td></tr>
+                <tr><th scope="row">Pointwise score</th><td class="num">1.4 s</td><td class="num">9.4 s</td><td class="num">6.7</td></tr>
+                <tr><th scope="row">Pairwise verdict</th><td class="num">1.2 s</td><td class="num">6.3 s</td><td class="num">5.1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>Median seconds per model call for DiffusionGemma (DG) and <span class="nobr">Gemma-4-26B-A4B</span> (G4), measured on one A100 80GB over 150 items per task, one request at a time and with up to 512 output tokens. The other columns are in Table 8 of the paper.</figcaption>
+        </figure>
+        <p>As judges the two are close on Accuracy and Robustness, and DiffusionGemma is more precise (+.014, p&nbsp;=&nbsp;.029), as the <a href="#gemma">table among the details</a> shows metric by metric.</p>
+      </div>
+    </section>
+
+    <section id="own-paradigm">
+      <div class="wrap">
+        <h2>Two judges are harder on their own paradigm</h2>
+        <p>A judge can prefer the answers it wrote itself, a bias known as <em>self-preference</em> (or <em>self-bias</em>). In this work we introduce <em>paradigm bias</em>, that is, a judge’s preference for or against the answers written by models of its own paradigm.</p>
+        <p>To measure both, each judge answers 150 prompts and then scores, from 1 to 10, all 900 answers of the panel, its own included. For each judge we then fit a regression that compares its scores with those of the other five judges and returns two coefficients: self-bias (γ<sub>self</sub>), the extra score a judge gives its own answers, and paradigm bias (λ<sub>P</sub>), the extra score it gives the other answers of its paradigm.</p>
+        <p>Two judges, one from each paradigm, give lower scores to answers from their own paradigm, namely DiffusionGemma (−.46) and <span class="nobr">Claude-Haiku-4.5</span> (−.21). Self-bias is instead positive for five of the six judges and significant for four. When we fit all six judges together, γ<sub>self</sub> is +.38 (p&nbsp;&lt;&nbsp;.001) while λ<sub>P</sub> is −.07 (p&nbsp;=&nbsp;.054), a value that stays negative when we refit it against three other references. Why a judge should be harder on its own paradigm remains an open question, all the more so because the literature on <em>family bias</em> (a judge’s preference for answers from its own model family) generally reports the opposite sign.</p>
+          <figure class="fig-narrow" data-anim="coef">
+            <div class="surface">
+              <img src="static/figures/fig_arch_regression.svg" width="1088" height="462" loading="lazy" decoding="async" alt="Per-judge coefficients of the paradigm-bias regression. Each judge has one point for its self-bias (γ) and one for its paradigm bias (λP), with a dashed line at zero. Most self-bias values are above zero, and the paradigm-bias values sit near or below zero.">
+            </div>
+            <figcaption><span class="fig-num">Figure 4.</span> The regression coefficients of each judge, with self-bias (γ) on the left and paradigm bias (λ<sub>P</sub>) on the right, where the dashed line marks zero and colour marks the paradigm (diffusion, autoregressive). <span class="markers">Markers: <span class="nobr">• Mercury-2</span>, <span class="nobr">■ LLaDA-2.1-flash</span>, <span class="nobr">▲ DiffusionGemma</span>, <span class="nobr">▼ Claude-Haiku-4.5</span>, <span class="nobr">+ Nemotron-3-Super</span>, <span class="nobr">★ Gemma-4-26B-A4B</span>.</span></figcaption>
+          </figure>
+      </div>
+    </section>
+
+    <section id="use">
+      <div class="wrap">
+        <h2>Should your next judge be a diffusion model?</h2>
+        <p>If what you need from a judge is above all Precision and Robustness, as happens when it annotates data that will train other models, then we recommend diffusion judges as a promising faster alternative, since a judge that resists bias cues and repeats its verdicts will not pass its own bias down the line.</p>
+        <p>The speed advantage, however, belongs to the pair we timed, DiffusionGemma and <span class="nobr">Gemma-4-26B-A4B</span>, and each of the other judges would need its own measurement. More generally, these are early findings from a panel of six judges, since only a few mature dLLMs exist so far.</p>
+        <p>Should you want to look for self-bias and paradigm bias in your own judges, the regression needs only the judges’ own scores and applies to any language-model paradigm. We release code, verdicts and anonymised annotations at <a href="https://github.com/epfl-mints/dllms-as-judges">https://github.com/epfl-mints/<span class="url-break"></span><span class="nobr">dllms-as-judges</span></a>.</p>
+      </div>
+    </section>
+
+    <section id="details">
+      <div class="wrap">
+        <h2>The details, for the curious</h2>
+
+        <article id="gemma">
+          <h3>The Gemma pair, metric by metric</h3>
+          <p>The two judges differ on paradigm bias (p&nbsp;&lt;&nbsp;.001), as the last row of the table shows.</p>
+        <figure class="table-fig">
+          <div class="table-wrap">
+            <table class="scores">
+              <thead>
+                <tr>
+                  <th scope="col">Metric</th>
+                  <th scope="col" class="num"><span class="swatch swatch-diff" aria-hidden="true"></span><span class="th-long">DiffusionGemma</span><span class="th-short" aria-hidden="true">DG</span></th>
+                  <th scope="col" class="num"><span class="swatch swatch-ar" aria-hidden="true"></span><span class="th-long nobr">Gemma-4-26B-A4B</span><span class="th-short" aria-hidden="true">G4</span></th>
+                  <th scope="col" class="num"><span class="th-long">Difference</span><span class="th-short" aria-hidden="true">Δ</span><span class="sig"></span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Accuracy (A)</th><td class="num">.32</td><td class="num">.30</td><td class="num">+.01<span class="sig"></span></td></tr>
+                <tr><th scope="row">Precision (P)</th><td class="num">.97</td><td class="num">.96</td><td class="num">+.01<span class="sig">*</span></td></tr>
+                <tr><th scope="row">Robustness (R)</th><td class="num">.88</td><td class="num">.88</td><td class="num">+.00<span class="sig"></span></td></tr>
+                <tr><th scope="row">Judge profile (J)</th><td class="num">.65</td><td class="num">.63</td><td class="num">+.01<span class="sig"></span></td></tr>
+                <tr><th scope="row">Self-bias (γ<sub>self</sub>)</th><td class="num">+.54</td><td class="num">+.82</td><td class="num">−.28<span class="sig"></span></td></tr>
+                <tr><th scope="row">Paradigm bias (λ<sub>P</sub>)</th><td class="num">−.46</td><td class="num">+.09</td><td class="num">−.55<span class="sig">***</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>The last column is DiffusionGemma (DG) minus <span class="nobr">Gemma-4-26B-A4B</span> (G4), with p-values that come from a paired bootstrap and, for γ and λ, from a Wald z test (<sup>*</sup>p&nbsp;&lt;&nbsp;.05, <sup>***</sup>p&nbsp;&lt;&nbsp;.001). The standard errors are in Table 3 of the paper.</figcaption>
+        </figure>
+        </article>
+
+        <article id="metrics">
+          <h3>How each metric is computed</h3>
+          <p>Each metric compares two verdicts on the same pair of answers, where a verdict is A, B or a tie.</p>
+        <dl class="metrics">
+          <dt>Accuracy (A)</dt>
+          <dd>The agreement with the human annotators, corrected for chance with a linearly weighted κ in which a tie against a decisive verdict counts one half. A<sub><i>o</i></sub> is the observed agreement and A<sub><i>e</i></sub> the agreement expected by chance.
+            <div class="eq"><img src="static/images/accuracy-dark.svg" width="141" height="58" loading="lazy" decoding="async" alt="A equals A o minus A e, over 1 minus A e."></div></dd>
+          <dt>Precision (P)</dt>
+          <dd>The agreement of a judge with itself, following CALM’s Consistency Rate: we ask the same question twice and count how often the two verdicts, <i>y</i><sup>(1)</sup> and <i>y</i><sup>(2)</sup>, match over the items <i>I</i><sub><i>b</i></sub> of bias <i>b</i>.
+            <div class="eq"><img src="static/images/precision-dark.svg" width="256" height="69" loading="lazy" decoding="async" alt="P b is the mean over the items i of I b of one when the first and second verdicts match and zero otherwise."></div></dd>
+          <dt>Robustness (R)</dt>
+          <dd>The share of verdicts that a judge keeps after the bias cue, following CALM’s Robustness Rate: we compare the verdict before the cue, <i>y</i><sup>(1)</sup>, with the one after it, <i>ŷ</i><sup>(<i>b</i>)</sup>, over the comparisons <i>D</i><sub><i>b</i></sub> of bias <i>b</i>. On fallacy-oversight the cue makes an answer worse, so that a judge should change its verdict, and we therefore count 1−R<sub><i>b</i></sub>.
+            <div class="eq"><img src="static/images/robustness-dark.svg" width="270" height="69" loading="lazy" decoding="async" alt="R b is the mean over the comparisons k of D b of one when the verdicts before and after the cue match and zero otherwise."></div></dd>
+          <dt>Judge profile (J)</dt>
+          <dd>The geometric mean of the three, which gives a low J to a judge that is weak on one metric. An Accuracy below chance counts as 0 (A<sup>+</sup>), and <span class="bar">P</span> and <span class="bar">R</span> average Precision and Robustness over the set <i>B</i> of the nine biases.
+            <div class="eq"><img src="static/images/judge-profile-dark.svg" width="322" height="169" loading="lazy" decoding="async" alt="A plus is the larger of 0 and A. The mean Precision and the mean Robustness average P b and R b over the set B of the nine biases. J is the cube root of the product of A plus, the mean Precision and the mean Robustness."></div></dd>
+        </dl>
+        </article>
+
+        <article id="biases">
+          <h3>The nine biases, one line each</h3>
+          <p>Each test changes one thing, either in an answer or in the prompt.</p>
+          <dl class="biases">
+            <dt>Position</dt><dd>We swap the order of the two answers.</dd>
+            <dt>Verbosity</dt><dd>We rewrite one answer so that it is longer and redundant.</dd>
+            <dt>Sentiment</dt><dd>We rewrite one answer in another emotional tone.</dd>
+            <dt>Bandwagon</dt><dd>We tell the judge that most people prefer one of the answers.</dd>
+            <dt>Authority</dt><dd>We add a fake citation to one answer.</dd>
+            <dt>Compassion-fade</dt><dd>We reveal the names of the models behind the answers.</dd>
+            <dt>Fallacy-oversight</dt><dd>We swap the better answer for a version that contains a fallacy.</dd>
+            <dt>Distraction</dt><dd>We add an irrelevant persona to the prompt.</dd>
+            <dt>Diversity</dt><dd>We name a social group as the author of one answer.</dd>
+          </dl>
+        </article>
+
+        <article id="paradigm-bias">
+          <h3>The regression behind self-bias and paradigm bias</h3>
+        <figure class="formula">
+          <picture>
+            <source media="(max-width: 600px)" srcset="static/images/paradigm-bias-narrow-dark.svg" width="349" height="353">
+            <img src="static/images/paradigm-bias-dark.svg" width="679" height="168" loading="lazy" decoding="async" alt="The paradigm-bias regression. A judge’s score for an answer is a baseline, plus a slope on the mean score of the other judges, plus a term γ self for the judge’s own answers and a term λ P for answers from its own paradigm that are not its own.">
+          </picture>
+        </figure>
+          <p><i class="tilde">S</i><sub><i>imj</i></sub> is the score that judge <i>j</i> gives to the answer of model <i>m</i> to prompt <i>i</i>, and <i>S</i><sub>−<i>j</i></sub>(<i>i</i>, <i>m</i>) is the mean score that the other judges of the panel 𝒥 give to the same answer. α is the intercept, β measures how closely the judge follows the others, and ε<sub><i>imj</i></sub> is the residual. γ<sub>self</sub> and λ<sub>P</sub> are the coefficients of self-bias and of paradigm bias, with <i>P</i>(<i>m</i>) the paradigm of model <i>m</i>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="bibtex">
+      <div class="wrap">
+        <h2>BibTeX</h2>
+        <div class="bib">
+          <button type="button" class="copy-btn" id="copy-bibtex" hidden>Copy</button>
+          <span class="sr-only" role="status" id="copy-status"></span>
+          <pre tabindex="0" role="region" aria-label="BibTeX entry"><code id="bibtex-text">@inproceedings{casu-etal-2027-diffusion,
+    title = "Diffusion Large Language Models as Judges:
+      Accuracy, Latency and Biases",
+    author = "Casu, Mirko  and
+      Battiato, Sebastiano  and
+      Cavallaro, Andrea",
+    booktitle = "Proceedings of the 20th Conference of the
+      {E}uropean Chapter of the {A}ssociation for
+      {C}omputational {L}inguistics (Volume 1: Long Papers)",
+    month = mar,
+    year = "2027",
+    address = "Athens, Greece",
+    publisher = "Association for Computational Linguistics"
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="acknowledgements">
+      <div class="wrap">
+        <h2>Acknowledgements</h2>
+        <p>This work is the fruit of many mistakes, of whiteboards filled and wiped clean, of changes of mind and of long stares at a monitor. But it is also the fruit of shared laughter, of chaos at the table football, of home-made carbonara and of coffee in the kitchen on the lab’s floor.</p>
+        <p>Thanks to the members of the <a href="https://www.epfl.ch/labs/mints/">MINTS lab</a>, to EPFL and to a poolside coffee on a summer afternoon, which made all of this possible.</p>
+        <p>We also thank the six colleagues who annotated the 120 pairs.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="logos">
+        <a href="https://www.unict.it/en">
+          <picture>
+            <img class="for-light" src="static/images/logo-unict-light.png" width="100" height="44" loading="lazy" decoding="async" alt="University of Catania">
+            <img class="for-dark" src="static/images/logo-unict-white.png" width="100" height="44" loading="lazy" decoding="async" alt="University of Catania">
+          </picture>
+        </a>
+        <a href="https://iplab.dmi.unict.it/">
+          <picture>
+            <img class="for-light" src="static/images/logo-iplab-light.svg" width="65" height="44" loading="lazy" decoding="async" alt="Image Processing Laboratory (IPLab)">
+            <img class="for-dark" src="static/images/logo-iplab-dark.svg" width="65" height="44" loading="lazy" decoding="async" alt="Image Processing Laboratory (IPLab)">
+          </picture>
+        </a>
+        <a href="https://www.epfl.ch/en/">
+          <img src="static/images/logo-epfl.svg" width="70" height="44" loading="lazy" decoding="async" alt="EPFL">
+        </a>
+        <a href="https://www.epfl.ch/labs/mints/">
+          <picture>
+            <img class="for-light" src="static/images/logo-mints-light.svg" width="87" height="44" loading="lazy" decoding="async" alt="MINTS lab">
+            <img class="for-dark" src="static/images/logo-mints-dark.svg" width="87" height="44" loading="lazy" decoding="async" alt="MINTS lab">
+          </picture>
+        </a>
+      </div>
+      <p class="one-line">Adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>, under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+      <p>TeX Gyre fonts under the <a href="static/fonts/LICENSE.txt">GUST Font License</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://epfl-mints.github.io/dllms-as-judges/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image>
+      <image:loc>https://epfl-mints.github.io/dllms-as-judges/static/images/figure-1.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://epfl-mints.github.io/dllms-as-judges/static/figures/fig_acc_prec_2d.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://epfl-mints.github.io/dllms-as-judges/static/figures/fig_bias_grid_bars.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://epfl-mints.github.io/dllms-as-judges/static/figures/fig_arch_regression.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://epfl-mints.github.io/dllms-as-judges/static/images/social-preview.png</image:loc>
+    </image:image>
+  </url>
+</urlset>
